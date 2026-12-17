@@ -27,3 +27,11 @@ Le Worker ne gère que `POST /api/contact` ; le reste reste statique. Il valide 
 1. Créer une base D1 dans le compte Cloudflare choisi et ajouter à `wrangler.json` un bloc `"d1_databases": [{"binding":"CONTACT_DB","database_name":"astro-home-contact","database_id":"ID-FOURNI-PAR-CLOUDFLARE","migrations_dir":"migrations"}]`. L’identifiant de base n’est pas une clé API. Rien n’est provisionné par ce dépôt.
 2. Pour un essai local, lancer `npm run build`, `npx wrangler d1 migrations apply astro-home-contact --local`, puis `npx wrangler dev`. Soumettre une demande fictive et vérifier la ligne dans D1 local. Les tests Node emploient une base SQLite en mémoire.
 3. Avant mise en ligne, décider qui consulte les messages et à quelle fréquence, appliquer la migration distante dans le compte voulu, protéger le formulaire contre les abus (par exemple Turnstile validé côté serveur), puis vérifier le parcours de bout en bout sur une prévisualisation. Ne créer aucune ressource distante sans accord.
+
+## Version multipage
+
+La page originale reste à `/`. Le bouton du header ouvre `/multipage/`, avec les routes `methode/`, `projets/` et `contact/`. Les deux versions partagent la présentation, le portrait et le composant de formulaire.
+
+- Remplacer la démonstration de `src/config/projects.ts` par les projets réels et des paires avant/après autorisées. Utiliser idéalement le même angle et la même proportion (5:3), avec des textes alternatifs distincts. Marquer `illustrative: false` seulement pour les vrais projets.
+- Mettre les formules et montants validés dans `src/config/prices.ts`.
+- Le calendrier suggère une date via le formulaire et ne montre pas de disponibilités. La date est ajoutée au message D1 sans migration supplémentaire. Pour réserver réellement, renseigner l’URL Cal.com dans `site.bookingUrl` ; aucun calendrier tiers n’est chargé sans clic.

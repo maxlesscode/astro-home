@@ -80,3 +80,28 @@ test("invalid, cross-origin and oversized requests are refused", async () => {
     413,
   );
 });
+
+test("the preferred date is optional, validated and included in the stored request", async () => {
+  let stored;
+  const env = {
+    CONTACT_DB: {
+      prepare: () => ({
+        bind: (...args) => ({
+          run: async () => {
+            stored = args[3];
+            return { success: true };
+          },
+        }),
+      }),
+    },
+  };
+  assert.equal(
+    (await send({ ...valid, preferred_date: "2027-02-30" }, env)).status,
+    400,
+  );
+  assert.equal(
+    (await send({ ...valid, preferred_date: "2027-02-04" }, env)).status,
+    201,
+  );
+  assert.equal(stored, valid.message + "\n\nDate de préférence : 2027-02-04");
+});

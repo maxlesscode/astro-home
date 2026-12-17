@@ -1,20 +1,41 @@
 ---
 import { site } from "../../config/site";
 import Container from "./Container.astro";
+const current = Astro.url.pathname.replace(/\/$/, "");
+const inMulti = /^\/multipage(?:\/|$)/.test(Astro.url.pathname);
+const links = inMulti
+  ? [
+      ["Présentation", "/multipage/"],
+      ["Méthode", "/multipage/methode/"],
+      ["Projets", "/multipage/projets/"],
+      ["Contact", "/multipage/contact/"],
+    ]
+  : site.links;
 ---
 
 <header class="home-header">
   <Container>
     <div class="masthead">
-      <a href="/" class="wordmark">
+      <a href={inMulti ? "/multipage/" : "/"} class="wordmark">
         <img width="35" height="35" alt="" src="/mark.svg" />
         {site.name}
       </a>
       <nav aria-label="Navigation principale">
-        {site.links.map(([text, url]) => (
-          <a href={url}>{text}</a>
+        {links.map(([text, url]) => (
+          <a
+            href={url}
+            aria-current={
+              inMulti && current === url.replace(/\/$/, "") ? "page" : undefined
+            }
+          >
+            {text}
+          </a>
         ))}
       </nav>
+      <a class="version-toggle" href={inMulti ? "/" : "/multipage/"}>
+        {inMulti ? "Version une page" : "Version multipage"}
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </Container>
 </header>

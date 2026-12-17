@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/layout/Container.astro";
+import BeforeAfter from "../../components/sections/BeforeAfter.astro";
+import { projects } from "../../config/projects";
+---
+
+<BaseLayout
+  title="Projets avant et après"
+  description="Comparez une pièce avant et après sa réorganisation, avec un curseur."
+>
+  <Container>
+    <div class="multipage">
+      <header class="page-intro">
+        <p class="eyebrow">03 / Projets</p>
+        <h1>
+          Voir ce qui <em>change.</em>
+        </h1>
+        <p class="lede">
+          Ce qui compte, c’est moins le résultat en photo que la facilité à
+          utiliser la pièce le lendemain.
+        </p>
+      </header>
+      {projects.map((project) => (
+        <article class="project section">
+          {project.illustrative && (
+            <p class="eyebrow">Exemple illustré · pas un projet client</p>
+          )}
+          <h2>{project.title}</h2>
+          <p>{project.summary}</p>
+          <BeforeAfter project={project} />
+        </article>
+      ))}
+      <a class="cta multipage-end" href="/multipage/contact/">
+        Parler de mon espace <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </Container>
+</BaseLayout>

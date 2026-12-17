@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/layout/Container.astro";
+import Portrait from "../../components/sections/Portrait.astro";
+import { site } from "../../config/site";
+---
+
+<BaseLayout
+  title="Présentation"
+  description="Découvrez Place au calme et son accompagnement en organisation de la maison."
+>
+  <Container>
+    <div class="multipage">
+      <section class="hero multi-hero" aria-labelledby="titre">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span></span> Présentation
+          </p>
+          <h1 id="titre">
+            Un intérieur qui vous laisse <em>respirer.</em>
+          </h1>
+          <p class="lede">
+            J’aide les personnes qui se sentent débordées par leur intérieur à
+            retrouver des espaces agréables et faciles à vivre. Le point de
+            départ peut être une seule pièce, ou même un seul placard.
+          </p>
+          <a class="cta" href="/multipage/contact/">
+            Parlons de votre projet <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <figure class="hero-figure">
+          <img
+            src="/interieur.svg"
+            alt=""
+            width="580"
+            height="610"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>Un espace, à la fois.</span>
+            <span>01 / SIMPLIFIER</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="section about" aria-labelledby="portrait-titre">
+        <div class="about-copy">
+          <p class="eyebrow">La personne derrière {site.name}</p>
+          <h2 id="portrait-titre">
+            {site.profile.name
+              ? `Bonjour, je suis ${site.profile.name}.`
+              : "La personne qui vous accompagne"}
+          </h2>
+          {site.profile.bio.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          <a class="booking" href="/multipage/methode/">
+            Découvrir ma façon de travailler →
+          </a>
+        </div>
+        <Portrait />
+      </section>
+    </div>
+  </Container>
+</BaseLayout>

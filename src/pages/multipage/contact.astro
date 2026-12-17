@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/layout/Container.astro";
+import ContactForm from "../../components/sections/ContactForm.astro";
+import PreferredDate from "../../components/sections/PreferredDate.astro";
+import { prices } from "../../config/prices";
+import { site } from "../../config/site";
+---
+
+<BaseLayout
+  title="Contact, rendez-vous et tarifs"
+  description="Découvrez les formules et proposez une date pour parler de votre projet d’organisation."
+>
+  <Container>
+    <div class="multipage">
+      <header class="page-intro">
+        <p class="eyebrow">04 / Contact</p>
+        <h1>
+          Parlons de <em>votre projet.</em>
+        </h1>
+        <p class="lede">
+          Racontez-moi ce qui vous ferait du bien chez vous, et ce qui vous
+          empêche de commencer.
+        </p>
+      </header>
+      <section class="section" aria-labelledby="tarifs">
+        <p class="eyebrow">Les formules</p>
+        <h2 id="tarifs">Tarifs</h2>
+        <p class="section-intro">
+          Pas de prix définitifs affichés pour le moment. Le tarif vous sera
+          communiqué avant tout engagement.
+        </p>
+        <dl class="pricing-grid">
+          {prices.map(([title, detail, price]) => (
+            <div class="service">
+              <dt>{title}</dt>
+              <dd>
+                <strong>{price}</strong>
+                <p>{detail}</p>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section
+        class="section contact multi-contact"
+        id="contact"
+        aria-labelledby="echange"
+      >
+        <div>
+          <p class="eyebrow">Le premier échange</p>
+          <h2 id="echange">Quand peut-on en parler ?</h2>
+          {site.bookingUrl ? (
+            <a class="cta" href={site.bookingUrl}>
+              Voir les créneaux de réservation <span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <p>Vous pouvez joindre une date indicative à votre demande.</p>
+          )}
+          <PreferredDate />
+        </div>
+        <ContactForm />
+      </section>
+    </div>
+  </Container>
+</BaseLayout>

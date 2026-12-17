@@ -1,12 +1,15 @@
 ---
 import Container from "./Container.astro";
 import { site } from "../../config/site";
+const home = /^\/multipage(?:\/|$)/.test(Astro.url.pathname)
+  ? "/multipage/"
+  : "/";
 ---
 
 <footer class="home-footer">
   <Container>
     <div class="masthead">
-      <a href="/" class="wordmark">
+      <a href={home} class="wordmark">
         {site.name}
       </a>
       <a href="#main">Retour en haut ↑</a>

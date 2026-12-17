@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/layout/Container.astro";
-import Button from "../components/ui/Button.astro";
+import ContactForm from "../components/sections/ContactForm.astro";
+import Portrait from "../components/sections/Portrait.astro";
 import { site } from "../config/site";
 const services = [
   [
@@ -127,46 +128,7 @@ const method = [
           Faisons connaissance
         </a>
       </div>
-      {site.profile.photoUrl ? (
-        <img
-          class="portrait"
-          src={site.profile.photoUrl}
-          alt={
-            site.profile.name
-              ? `Portrait de ${site.profile.name}`
-              : "Portrait de la personne qui vous accompagne"
-          }
-          width="640"
-          height="800"
-          loading="lazy"
-          decoding="async"
-        />
-      ) : (
-        <div class="portrait portrait-placeholder">
-          <svg
-            viewBox="0 0 96 96"
-            width="72"
-            height="72"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle
-              cx="48"
-              cy="33"
-              r="13"
-              stroke="currentColor"
-              stroke-width="1.5"
-            />
-            <path
-              d="M22 76v-1a26 26 0 0 1 52 0v1"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
-          </svg>
-          <span>Emplacement du portrait</span>
-        </div>
-      )}
+      <Portrait />
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="echange">
@@ -183,87 +145,7 @@ const method = [
           </a>
         )}
       </div>
-      <form class="contact-form" method="post" action="/api/contact">
-        <div class="field">
-          <label for="name">Votre prénom ou nom</label>
-          <input
-            id="name"
-            name="name"
-            autocomplete="name"
-            required
-            minlength="2"
-            maxlength="100"
-          />
-        </div>
-        <div class="field">
-          <label for="email">Votre adresse e-mail</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            maxlength="254"
-          />
-        </div>
-        <div class="field">
-          <label for="message">Votre projet</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="4"
-            required
-            minlength="10"
-            maxlength="2500"
-            placeholder="Par exemple : mon entrée est toujours encombrée…"
-          ></textarea>
-        </div>
-        <div hidden>
-          <label for="website">Ne pas remplir</label>
-          <input id="website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-        <p class="form-note">
-          Vos coordonnées servent à répondre à votre demande. Ne transmettez pas
-          d’informations sensibles.
-        </p>
-        <Button type="submit">
-          Envoyer ma demande <span aria-hidden="true">↗</span>
-        </Button>
-        <p id="contact-status" role="status" aria-atomic="true"></p>
-      </form>
+      <ContactForm />
     </section>
   </Container>
 </BaseLayout>
-<script>
-  const form = document.querySelector<HTMLFormElement>(".contact-form");
-  const status = document.querySelector<HTMLElement>("#contact-status");
-  if (form && status) {
-    const button = form.querySelector<HTMLButtonElement>(
-      'button[type="submit"]',
-    );
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (button) button.disabled = true;
-      status.textContent = "Envoi en cours…";
-      try {
-        const body = new URLSearchParams();
-        for (const [key, value] of new FormData(form)) {
-          if (typeof value === "string") body.append(key, value);
-        }
-        const response = await fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body,
-        });
-        const result = await response.json();
-        if (response.ok && result.ok) form.reset();
-        status.textContent = result.message;
-      } catch {
-        status.textContent =
-          "Le message n’a pas pu être envoyé. Votre texte est conservé dans le formulaire ; réessayez plus tard.";
-      } finally {
-        if (button) button.disabled = false;
-      }
-    });
-  }
-</script>

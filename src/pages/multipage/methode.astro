@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/layout/Container.astro";
+const steps = [
+  [
+    "Un premier échange",
+    "On parle de ce qui vous pèse, de ce qui fonctionne déjà et de la place que vous aimeriez retrouver. Vous n’avez rien à préparer ni à ranger avant cet échange.",
+  ],
+  [
+    "Une priorité à la fois",
+    "On choisit ensemble un espace et un objectif concret : pouvoir ouvrir les placards sans tout déplacer, dégager l’entrée ou retrouver ce dont vous avez besoin le matin.",
+  ],
+  [
+    "Trier, organiser, ajuster",
+    "On distingue ce qui doit rester à portée de main, ce qui peut changer de place et ce que vous souhaitez faire partir. On essaie d’abord avec ce que vous avez déjà.",
+  ],
+  [
+    "Des habitudes qui tiennent",
+    "On garde quelques gestes simples à refaire au quotidien. Si un rangement vous demande trop d’efforts, on l’ajuste plutôt que de vous demander de changer vos habitudes.",
+  ],
+];
+---
+
+<BaseLayout
+  title="Méthode"
+  description="Un accompagnement par étapes, du premier échange à une organisation qui tient dans le temps."
+>
+  <Container>
+    <div class="multipage">
+      <header class="page-intro">
+        <p class="eyebrow">02 / Méthode</p>
+        <h1>
+          Un premier pas, <em>puis le suivant.</em>
+        </h1>
+        <p class="lede">
+          Vous décidez ce que vous gardez et à quel rythme vous avancez. Mon
+          rôle est de vous aider à trouver un système qui vous ressemble.
+        </p>
+      </header>
+      <ol class="method-cards section">
+        {steps.map(([title, copy], i) => (
+          <li class="service">
+            <p class="service-num" aria-hidden="true">
+              0{i + 1}
+            </p>
+            <h2>{title}</h2>
+            <p>{copy}</p>
+          </li>
+        ))}
+      </ol>
+      <aside class="page-callout section">
+        <h2>Par quelle pièce commencer ?</h2>
+        <p>
+          Choisissez celle qui vous complique le plus la journée, pas celle qui
+          ferait la meilleure photo.
+        </p>
+        <a class="cta" href="/multipage/contact/">
+          En discuter ensemble <span aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </div>
+  </Container>
+</BaseLayout>

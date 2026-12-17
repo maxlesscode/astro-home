@@ -1,0 +1,90 @@
+---
+import Button from "../ui/Button.astro";
+---
+
+<form
+  id="contact-form"
+  class="contact-form"
+  method="post"
+  action="/api/contact"
+>
+  <div class="field">
+    <label for="name">Votre prénom ou nom</label>
+    <input
+      id="name"
+      name="name"
+      autocomplete="name"
+      required
+      minlength="2"
+      maxlength="100"
+    />
+  </div>
+  <div class="field">
+    <label for="email">Votre adresse e-mail</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength="254"
+    />
+  </div>
+  <div class="field">
+    <label for="message">Votre projet</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="4"
+      required
+      minlength="10"
+      maxlength="2500"
+      placeholder="Par exemple : mon entrée est toujours encombrée…"
+    ></textarea>
+  </div>
+  <div hidden>
+    <label for="website">Ne pas remplir</label>
+    <input id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+  <p class="form-note">
+    Vos coordonnées servent à répondre à votre demande. Ne transmettez pas
+    d’informations sensibles.
+  </p>
+  <Button type="submit">
+    Envoyer ma demande <span aria-hidden="true">↗</span>
+  </Button>
+  <p id="contact-status" role="status" aria-atomic="true"></p>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>(".contact-form");
+  const status = document.querySelector<HTMLElement>("#contact-status");
+  if (form && status) {
+    const button = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button) button.disabled = true;
+      status.textContent = "Envoi en cours…";
+      try {
+        const body = new URLSearchParams();
+        for (const [key, value] of new FormData(form)) {
+          if (typeof value === "string") body.append(key, value);
+        }
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+        });
+        const result = await response.json();
+        if (response.ok && result.ok) form.reset();
+        status.textContent = result.message;
+      } catch {
+        status.textContent =
+          "Le message n’a pas pu être envoyé. Votre texte est conservé dans le formulaire ; réessayez plus tard.";
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+</script>
