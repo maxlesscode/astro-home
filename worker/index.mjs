@@ -73,6 +73,22 @@ export default {
         "Vérifiez votre nom, votre adresse e-mail et votre message.",
       );
     }
+    const preferred = form.get("preferred_date")?.trim() ?? "";
+    if (preferred) {
+      const parsed = /^\d{4}-\d{2}-\d{2}$/.test(preferred)
+        ? new Date(preferred + "T00:00:00Z")
+        : null;
+      if (
+        !parsed ||
+        Number.isNaN(parsed.getTime()) ||
+        parsed.toISOString().slice(0, 10) !== preferred
+      ) {
+        return result(request, 400, "Vérifiez la date de préférence.");
+      }
+    }
+    const messageToStore = preferred
+      ? message + "\n\nDate de préférence : " + preferred
+      : message;
     if (!env.CONTACT_DB) return result(request, 503, unavailable);
     try {
       const insert = await env.CONTACT_DB.prepare(
@@ -82,7 +98,7 @@ export default {
           crypto.randomUUID(),
           name,
           email,
-          message,
+          messageToStore,
           new Date().toISOString(),
         )
         .run();

@@ -1,0 +1,125 @@
+---
+---
+
+<div class="calendar-card" data-calendar-card>
+  <h3>Suggérer une date</h3>
+  <p>
+    Indiquez un jour qui vous conviendrait. Ce choix ne réserve pas de créneau.
+  </p>
+  <div class="visual-calendar" hidden>
+    <div class="calendar-top">
+      <button type="button" data-prev aria-label="Mois précédent">
+        ‹
+      </button>
+      <p data-month aria-live="polite"></p>
+      <button type="button" data-next aria-label="Mois suivant">
+        ›
+      </button>
+    </div>
+    <div class="calendar-grid calendar-week" aria-hidden="true">
+      {["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"].map((day) => (
+        <span>{day}</span>
+      ))}
+    </div>
+    <div class="calendar-grid" data-days aria-label="Jours du mois"></div>
+  </div>
+  <div class="field calendar-field">
+    <label for="preferred-date">Date souhaitée (facultatif)</label>
+    <input
+      id="preferred-date"
+      name="preferred_date"
+      type="date"
+      form="contact-form"
+    />
+  </div>
+</div>
+<script>
+  const card = document.querySelector<HTMLElement>("[data-calendar-card]");
+  const date = document.querySelector<HTMLInputElement>("#preferred-date");
+  const calendar = card?.querySelector<HTMLElement>(".visual-calendar");
+  const monthLabel = card?.querySelector<HTMLElement>("[data-month]");
+  const days = card?.querySelector<HTMLElement>("[data-days]");
+  const prev = card?.querySelector<HTMLButtonElement>("[data-prev]");
+  const next = card?.querySelector<HTMLButtonElement>("[data-next]");
+  if (date && calendar && monthLabel && days && prev && next) {
+    const now = new Date();
+    const first = new Date(now.getFullYear(), now.getMonth(), 1);
+    const last = new Date(now.getFullYear() + 1, now.getMonth(), 1);
+    const iso = (d: Date) =>
+      [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+      ].join("-");
+    const today = iso(now);
+    date.min = today;
+    const monthFormat = new Intl.DateTimeFormat("fr-FR", {
+      month: "long",
+      year: "numeric",
+    });
+    const dateFormat = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full" });
+    let cursor = first;
+    const render = (focusValue?: string) => {
+      monthLabel.textContent = monthFormat.format(cursor);
+      prev.disabled = cursor <= first;
+      next.disabled = cursor >= last;
+      const dayCount = new Date(
+        cursor.getFullYear(),
+        cursor.getMonth() + 1,
+        0,
+      ).getDate();
+      const offset = (cursor.getDay() + 6) % 7;
+      const fragment = document.createDocumentFragment();
+      let focusButton: HTMLButtonElement | undefined;
+      for (let i = 0; i < offset; i++) {
+        const blank = document.createElement("span");
+        blank.setAttribute("aria-hidden", "true");
+        fragment.append(blank);
+      }
+      for (let day = 1; day <= dayCount; day++) {
+        const current = new Date(cursor.getFullYear(), cursor.getMonth(), day);
+        const value = iso(current);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(day);
+        button.disabled = value < today;
+        button.setAttribute("aria-label", dateFormat.format(current));
+        button.setAttribute("aria-pressed", String(value === date.value));
+        if (value === focusValue) focusButton = button;
+        button.addEventListener("click", () => {
+          date.value = value;
+          render(value);
+        });
+        fragment.append(button);
+      }
+      days.replaceChildren(fragment);
+      focusButton?.focus();
+    };
+    prev.addEventListener("click", () => {
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1);
+      render();
+      if (prev.disabled) next.focus();
+    });
+    next.addEventListener("click", () => {
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+      render();
+      if (next.disabled) prev.focus();
+    });
+    date.addEventListener("change", () => {
+      if (date.value) {
+        const [year, month] = date.value.split("-").map(Number);
+        const viewed = new Date(year, month - 1, 1);
+        if (viewed >= first && viewed <= last) cursor = viewed;
+      }
+      render();
+    });
+    date.form?.addEventListener("reset", () =>
+      requestAnimationFrame(() => {
+        cursor = first;
+        render();
+      }),
+    );
+    render();
+    calendar.hidden = false;
+  }
+</script>

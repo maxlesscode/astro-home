@@ -1,0 +1,84 @@
+---
+interface Props {
+  project: {
+    id: string;
+    title: string;
+    before: { src: string; alt: string };
+    after: { src: string; alt: string };
+  };
+}
+const { project } = Astro.props;
+---
+
+<div class="comparison" data-comparison>
+  <div class="comparison-stage">
+    <img
+      src={project.after.src}
+      alt={project.after.alt}
+      width="900"
+      height="540"
+      loading="lazy"
+    />
+    <img
+      class="comparison-before"
+      src={project.before.src}
+      alt={project.before.alt}
+      width="900"
+      height="540"
+      loading="lazy"
+    />
+    <div class="comparison-line" aria-hidden="true"></div>
+    <span class="comparison-tag tag-before" aria-hidden="true">
+      Avant
+    </span>
+    <span class="comparison-tag tag-after" aria-hidden="true">
+      Après
+    </span>
+  </div>
+  <div class="comparison-controls" hidden>
+    <label for={`slider-${project.id}`}>
+      Comparer les images : {project.title}
+    </label>
+    <input
+      id={`slider-${project.id}`}
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-describedby={`slider-help-${project.id}`}
+    />
+    <p id={`slider-help-${project.id}`}>
+      Déplacez le curseur ou utilisez les flèches du clavier.
+    </p>
+  </div>
+  <noscript>
+    <p>
+      Le curseur nécessite JavaScript.{" "}
+      <a href={project.before.src}>Voir l’image avant</a> et{" "}
+      <a href={project.after.src}>voir l’image après</a>.
+    </p>
+  </noscript>
+</div>
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-comparison]")
+    .forEach((comparison) => {
+      const range = comparison.querySelector<HTMLInputElement>(
+        'input[type="range"]',
+      );
+      const controls = comparison.querySelector<HTMLElement>(
+        ".comparison-controls",
+      );
+      if (!range || !controls) return;
+      const update = () => {
+        comparison.style.setProperty("--split", `${range.valueAsNumber}%`);
+        range.setAttribute(
+          "aria-valuetext",
+          `Avant : ${range.valueAsNumber} %, après : ${100 - range.valueAsNumber} %`,
+        );
+      };
+      range.addEventListener("input", update);
+      update();
+      controls.hidden = false;
+    });
+</script>

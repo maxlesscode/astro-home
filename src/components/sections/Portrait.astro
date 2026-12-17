@@ -1,0 +1,38 @@
+---
+import { site } from "../../config/site";
+---
+
+{site.profile.photoUrl ? (
+  <img
+    class="portrait"
+    src={site.profile.photoUrl}
+    alt={
+      site.profile.name
+        ? `Portrait de ${site.profile.name}`
+        : "Portrait de la personne qui vous accompagne"
+    }
+    width="640"
+    height="800"
+    loading="lazy"
+    decoding="async"
+  />
+) : (
+  <div class="portrait portrait-placeholder">
+    <svg
+      viewBox="0 0 96 96"
+      width="72"
+      height="72"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="48" cy="33" r="13" stroke="currentColor" stroke-width="1.5" />
+      <path
+        d="M22 76v-1a26 26 0 0 1 52 0v1"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+    <span>Emplacement du portrait</span>
+  </div>
+)}
