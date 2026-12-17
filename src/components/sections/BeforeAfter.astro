@@ -8,52 +8,60 @@ interface Props {
   };
 }
 const { project } = Astro.props;
+const imageId = `comparison-${project.id}`;
 ---
 
-<div class="comparison" data-comparison>
-  <div class="comparison-stage">
+<div class="comparison" data-comparison data-view="before">
+  <div class="comparison-stage" id={imageId}>
     <img
-      src={project.after.src}
-      alt={project.after.alt}
-      width="900"
-      height="540"
-      loading="lazy"
-    />
-    <img
-      class="comparison-before"
+      data-image="before"
       src={project.before.src}
       alt={project.before.alt}
       width="900"
       height="540"
       loading="lazy"
+      decoding="async"
     />
-    <div class="comparison-line" aria-hidden="true"></div>
-    <span class="comparison-tag tag-before" aria-hidden="true">
+    <img
+      data-image="after"
+      src={project.after.src}
+      alt={project.after.alt}
+      width="900"
+      height="540"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+    />
+    <span class="comparison-tag" aria-hidden="true">
       Avant
-    </span>
-    <span class="comparison-tag tag-after" aria-hidden="true">
-      Après
     </span>
   </div>
   <div class="comparison-controls" hidden>
-    <label for={`slider-${project.id}`}>
-      Comparer les images : {project.title}
-    </label>
-    <input
-      id={`slider-${project.id}`}
-      type="range"
-      min="0"
-      max="100"
-      value="50"
-      aria-describedby={`slider-help-${project.id}`}
-    />
-    <p id={`slider-help-${project.id}`}>
-      Déplacez le curseur ou utilisez les flèches du clavier.
+    <p class="comparison-hint">
+      Survolez la moitié gauche pour voir l’avant, la moitié droite pour voir
+      l’après.
     </p>
+    <div role="group" aria-label={`Vue de ${project.title}`}>
+      <button
+        type="button"
+        data-choice="before"
+        aria-pressed="true"
+        aria-controls={imageId}
+      >
+        Avant
+      </button>
+      <button
+        type="button"
+        data-choice="after"
+        aria-pressed="false"
+        aria-controls={imageId}
+      >
+        Après
+      </button>
+    </div>
   </div>
   <noscript>
     <p>
-      Le curseur nécessite JavaScript.{" "}
       <a href={project.before.src}>Voir l’image avant</a> et{" "}
       <a href={project.after.src}>voir l’image après</a>.
     </p>
@@ -63,22 +71,47 @@ const { project } = Astro.props;
   document
     .querySelectorAll<HTMLElement>("[data-comparison]")
     .forEach((comparison) => {
-      const range = comparison.querySelector<HTMLInputElement>(
-        'input[type="range"]',
-      );
+      const stage = comparison.querySelector<HTMLElement>(".comparison-stage");
       const controls = comparison.querySelector<HTMLElement>(
         ".comparison-controls",
       );
-      if (!range || !controls) return;
-      const update = () => {
-        comparison.style.setProperty("--split", `${range.valueAsNumber}%`);
-        range.setAttribute(
-          "aria-valuetext",
-          `Avant : ${range.valueAsNumber} %, après : ${100 - range.valueAsNumber} %`,
+      const tag = comparison.querySelector<HTMLElement>(".comparison-tag");
+      if (!stage || !controls || !tag) return;
+      const choices = Array.from(
+        controls.querySelectorAll<HTMLButtonElement>("[data-choice]"),
+      );
+      const images = Array.from(
+        stage.querySelectorAll<HTMLImageElement>("[data-image]"),
+      );
+      const setView = (side: "before" | "after") => {
+        if (comparison.dataset.view === side) return;
+        comparison.dataset.view = side;
+        tag.textContent = side === "before" ? "Avant" : "Après";
+        for (const choice of choices)
+          choice.setAttribute(
+            "aria-pressed",
+            String(choice.dataset.choice === side),
+          );
+        for (const image of images) {
+          if (image.dataset.image === side)
+            image.removeAttribute("aria-hidden");
+          else image.setAttribute("aria-hidden", "true");
+        }
+      };
+      const updatePointer = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen")
+          return;
+        const rect = stage.getBoundingClientRect();
+        setView(
+          event.clientX < rect.left + rect.width / 2 ? "before" : "after",
         );
       };
-      range.addEventListener("input", update);
-      update();
+      stage.addEventListener("pointerenter", updatePointer);
+      stage.addEventListener("pointermove", updatePointer);
+      for (const choice of choices)
+        choice.addEventListener("click", () =>
+          setView(choice.dataset.choice === "after" ? "after" : "before"),
+        );
       controls.hidden = false;
     });
 </script>
