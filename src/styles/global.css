@@ -227,6 +227,36 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.08em;
 }
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.65fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
+.about-copy > p:not(.eyebrow) {
+  max-width: 53ch;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+.portrait {
+  width: min(100%, 20rem);
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6rem 6rem 1rem 1rem;
+  justify-self: center;
+}
+.portrait-placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  background: linear-gradient(155deg, #f8ebe2, #eee1ef);
+  color: var(--plum);
+  font-size: 0.8rem;
+}
 .contact {
   display: grid;
   grid-template-columns: 1fr 1.18fr;
@@ -290,6 +320,7 @@ h3 {
 @media (max-width: 760px) {
   .hero,
   .method,
+  .about,
   .contact {
     grid-template-columns: 1fr;
   }

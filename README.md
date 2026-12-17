@@ -16,6 +16,7 @@ Utiliser Node 24 et npm 11. Le serveur Astro permet de relire la vitrine. Pour t
 ## Personnaliser
 
 - `src/config/site.ts` : nom, navigation et `bookingUrl`. Laisser ce dernier vide pour envoyer les visiteurs au formulaire, ou renseigner le lien HTTPS Cal.com confirmé pour proposer un rendez-vous. Aucun service tiers n’est embarqué.
+- `src/config/site.ts`, objet `profile` : renseigner le prénom ou le nom et remplacer la bio provisoire. Déposer le portrait avec autorisation dans `public/portrait.webp` et mettre `photoUrl` à `/portrait.webp`. Si le champ est vide, le site garde un cadre de remplacement.
 - `src/pages/index.astro` : texte, offres, méthode et formulaire. `src/styles/global.css` : palette crème, pêche, lilas et prune. `public/interieur.svg` : illustration décorative d’origine.
 - Ajuster le nom, les prestations et la zone avant publication. Compléter les informations relatives à la confidentialité, à la durée de conservation et à l’exploitation des demandes. Le dépôt ne contient pas de données de test réelles.
 

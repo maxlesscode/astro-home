@@ -108,9 +108,70 @@ const method = [
       </ol>
     </section>
 
+    <section
+      class="section about"
+      id="a-propos"
+      aria-labelledby="portrait-titre"
+    >
+      <div class="about-copy">
+        <p class="eyebrow">03 / À propos</p>
+        <h2 id="portrait-titre">
+          {site.profile.name
+            ? `Bonjour, je suis ${site.profile.name}.`
+            : "La personne qui vous accompagne"}
+        </h2>
+        {site.profile.bio.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <a class="booking" href="#contact">
+          Faisons connaissance
+        </a>
+      </div>
+      {site.profile.photoUrl ? (
+        <img
+          class="portrait"
+          src={site.profile.photoUrl}
+          alt={
+            site.profile.name
+              ? `Portrait de ${site.profile.name}`
+              : "Portrait de la personne qui vous accompagne"
+          }
+          width="640"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div class="portrait portrait-placeholder">
+          <svg
+            viewBox="0 0 96 96"
+            width="72"
+            height="72"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="48"
+              cy="33"
+              r="13"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M22 76v-1a26 26 0 0 1 52 0v1"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Emplacement du portrait</span>
+        </div>
+      )}
+    </section>
+
     <section class="section contact" id="contact" aria-labelledby="echange">
       <div>
-        <p class="eyebrow">03 / Le premier échange</p>
+        <p class="eyebrow">04 / Le premier échange</p>
         <h2 id="echange">Quel espace aimeriez-vous retrouver ?</h2>
         <p>
           Un placard qui déborde, une pièce à repenser ou simplement envie d’y
