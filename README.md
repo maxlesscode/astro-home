@@ -32,6 +32,6 @@ Le Worker ne gère que `POST /api/contact` ; le reste reste statique. Il valide 
 
 La page originale reste à `/`. Le bouton du header ouvre `/multipage/`, avec les routes `methode/`, `projets/` et `contact/`. Les deux versions partagent la présentation, le portrait et le composant de formulaire.
 
-- Remplacer la démonstration de `src/config/projects.ts` par les projets réels et des paires avant/après autorisées. Utiliser idéalement le même angle et la même proportion (5:3), avec des textes alternatifs distincts. Marquer `illustrative: false` seulement pour les vrais projets.
+- Remplacer la démonstration de `src/config/projects.ts` par les projets réels et des paires avant/après autorisées. Utiliser idéalement le même angle et la même proportion (5:3), avec des textes alternatifs distincts. Sur ordinateur, la moitié gauche de la photo affiche l’avant et la moitié droite l’après ; les boutons restent disponibles pour le clavier et le tactile. Marquer `illustrative: false` seulement pour les vrais projets.
 - Mettre les formules et montants validés dans `src/config/prices.ts`.
 - Le calendrier suggère une date via le formulaire et ne montre pas de disponibilités. La date est ajoutée au message D1 sans migration supplémentaire. Pour réserver réellement, renseigner l’URL Cal.com dans `site.bookingUrl` ; aucun calendrier tiers n’est chargé sans clic.

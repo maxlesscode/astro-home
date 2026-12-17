@@ -47,7 +47,7 @@ import { site } from "../../config/site";
         id="contact"
         aria-labelledby="echange"
       >
-        <div>
+        <div class="contact-intro">
           <p class="eyebrow">Le premier échange</p>
           <h2 id="echange">Quand peut-on en parler ?</h2>
           {site.bookingUrl ? (
@@ -57,8 +57,8 @@ import { site } from "../../config/site";
           ) : (
             <p>Vous pouvez joindre une date indicative à votre demande.</p>
           )}
-          <PreferredDate />
         </div>
+        <PreferredDate />
         <ContactForm />
       </section>
     </div>
