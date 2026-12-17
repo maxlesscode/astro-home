@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Container from "../components/layout/Container.astro";
+import Foundations from "../components/sections/Foundations.astro";
+import Replay from "../components/animations/Replay.astro";
+import Card from "../components/ui/Card.astro";
+import Button from "../components/ui/Button.astro";
+import Badge from "../components/ui/Badge.astro";
+import Separator from "../components/ui/Separator.astro";
+import Dialog from "../components/ui/Dialog.astro";
+import Accordion from "../components/ui/Accordion.astro";
+import Input from "../components/ui/Input.astro";
+import Select from "../components/ui/Select.astro";
+import Textarea from "../components/ui/Textarea.astro";
+import Checkbox from "../components/ui/Checkbox.astro";
+import { ArrowRight } from "@lucide/astro";
+---
+
+<BaseLayout title="Catalogue">
+  <Container>
+    <div class="intro">
+      <code>ASTRO / UI</code>
+      <h1>Catalogue</h1>
+      <p>Styles et composants à tester en mode clair ou sombre.</p>
+    </div>
+    <Foundations />
+    <section id="composants">
+      <h2>
+        <span>02</span> Composants
+      </h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <Card>
+          <h3>Boutons et badges</h3>
+          <div class="row">
+            {(["primary", "outline", "quiet"] as const).map((variant, i) => (
+              <Button data-variant={variant} variant={variant}>
+                {["Principal", "Contour", "Discret"][i]}
+                {!i && <ArrowRight />}
+              </Button>
+            ))}
+          </div>
+          <div class="row mt-4">
+            <Button disabled>Inactif</Button>
+            <Badge>
+              <output id="variant">primary</output>
+            </Badge>
+          </div>
+        </Card>
+        <Card>
+          <h3>Interactions</h3>
+          <Dialog
+            trigger="Ouvrir la boîte de dialogue"
+            title="Boîte de dialogue"
+          >
+            Utilisez Échap ou le bouton pour revenir au catalogue.
+          </Dialog>
+          <Accordion
+            items={[
+              {
+                title: "Comment changer les couleurs ?",
+                text: "Modifiez les variables dans src/styles/global.css.",
+              },
+              {
+                title: "Où régler le titre du site ?",
+                text: "Dans src/config/site.ts.",
+              },
+            ]}
+          />
+        </Card>
+      </div>
+    </section>
+    <section id="formulaire">
+      <h2>
+        <span>03</span> Formulaire et mouvement
+      </h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <Card>
+          <h3>Champs sans envoi</h3>
+          <fieldset class="grid gap-4">
+            <legend class="sr-only">Exemples de champs</legend>
+            <label for="email">
+              E-mail
+              <Input type="email" id="email" placeholder="nom@example.org" />
+            </label>
+            <label>
+              Format
+              <Select>
+                <option>SVG</option>
+                <option>PNG</option>
+              </Select>
+            </label>
+            <label>
+              Note
+              <Textarea rows="2" />
+            </label>
+            <label class="row">
+              <Checkbox /> Option de démonstration
+            </label>
+          </fieldset>
+        </Card>
+        <Card>
+          <h3>Animations</h3>
+          <p class="mb-4">Motion · rebond à la demande</p>
+          <Replay />
+          <Separator />
+          <p>CSS · apparition du titre et transitions des boutons</p>
+          <p class="mt-4">
+            Les animations sont désactivées si la réduction des mouvements est
+            activée.
+          </p>
+        </Card>
+      </div>
+    </section>
+  </Container>
+</BaseLayout>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-variant]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        document.querySelector("output")!.value = b.dataset.variant!;
+      }),
+  );
+</script>

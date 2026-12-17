@@ -1,0 +1,21 @@
+---
+import A from "@starwind-ui/astro/accordion";
+import { ChevronDown } from "@lucide/astro";
+interface Props {
+  items: { title: string; text: string }[];
+}
+---
+
+<A.Root>
+  {Astro.props.items.map(({ title, text }) => (
+    <A.Item value={title}>
+      <A.Header>
+        <A.Trigger class="flex w-full items-center justify-between py-3 text-left">
+          {title}
+          <ChevronDown />
+        </A.Trigger>
+      </A.Header>
+      <A.Panel class="pb-3">{text}</A.Panel>
+    </A.Item>
+  ))}
+</A.Root>

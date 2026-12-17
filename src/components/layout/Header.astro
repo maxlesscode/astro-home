@@ -1,0 +1,45 @@
+---
+import { site } from "../../config/site";
+import Container from "./Container.astro";
+import { Moon, Sun } from "@lucide/astro";
+---
+
+<header>
+  <Container>
+    <div class="flex flex-wrap items-center justify-between gap-4 py-5">
+      <a href="/" class="row font-bold">
+        <img width="32" height="32" alt="" src="/mark.svg" />
+        {site.name}
+      </a>
+      <nav class="order-last flex w-full flex-wrap justify-between gap-3 text-sm sm:order-none sm:w-auto sm:gap-7">
+        {site.links.map(([text, url]) => (
+          <a href={url}>{text}</a>
+        ))}
+      </nav>
+      <button
+        id="theme"
+        class="btn outline-btn"
+        aria-label="Thème sombre"
+        aria-pressed="false"
+      >
+        <Moon />
+        <Sun />
+      </button>
+    </div>
+  </Container>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#theme")!;
+  const root = document.documentElement;
+  function sync() {
+    toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  }
+  sync();
+  toggle.onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    sync();
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {}
+  };
+</script>

@@ -1,0 +1,12 @@
+---
+import B from "@starwind-ui/astro/button";
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"button"> {
+  variant?: "primary" | "outline" | "quiet";
+}
+const { variant = "primary", class: classes, ...props } = Astro.props;
+---
+
+<B.Root class:list={["btn", variant + "-btn", classes]} {...props}>
+  <slot />
+</B.Root>

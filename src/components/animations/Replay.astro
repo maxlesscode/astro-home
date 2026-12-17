@@ -1,0 +1,34 @@
+---
+import Button from "../ui/Button.astro";
+import { Layers, Play } from "@lucide/astro";
+---
+
+<div class="row">
+  <Button variant="outline" data-play>
+    <Play /> Rejouer
+  </Button>
+  <Layers class="text-[var(--accent)]" />
+</div>
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-play]")
+    .forEach((button) => {
+      button.onclick = async () => {
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        if (reduced.matches) return;
+        const { animate } = await import("motion/mini");
+        if (!reduced.matches)
+          animate(
+            button.nextElementSibling!,
+            {
+              transform: [
+                "translateY(0)",
+                "translateY(-12px)",
+                "translateY(0)",
+              ],
+            },
+            { duration: 0.45 },
+          );
+      };
+    });
+</script>

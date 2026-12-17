@@ -1,0 +1,18 @@
+---
+import D from "@starwind-ui/astro/dialog";
+interface Props {
+  trigger: string;
+  title: string;
+}
+---
+
+<D.Root>
+  <D.Trigger class="btn outline-btn">{Astro.props.trigger}</D.Trigger>
+  <D.Popup class="card m-auto max-w-[min(90%,26rem)]">
+    <D.Title class="font-bold">{Astro.props.title}</D.Title>
+    <D.Description class="my-5">
+      <slot />
+    </D.Description>
+    <D.Close class="btn primary-btn">Fermer</D.Close>
+  </D.Popup>
+</D.Root>

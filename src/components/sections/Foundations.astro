@@ -1,0 +1,49 @@
+---
+import Card from "../ui/Card.astro";
+import {
+  Box,
+  Compass,
+  Layers,
+  Orbit,
+  Palette,
+  Scan,
+  Terminal,
+} from "@lucide/astro";
+---
+
+<section id="fondations">
+  <h2>
+    <span>01</span> Fondations
+  </h2>
+  <div class="grid gap-4 md:grid-cols-3">
+    <Card>
+      <h3>Typographie</h3>
+      <div class="text-4xl font-bold tracking-tight">Aa 123</div>
+      <p>Texte courant · 16 px</p>
+      <code>Mono · 14 px</code>
+    </Card>
+    <Card>
+      <h3>Couleurs</h3>
+      <div class="flex gap-2">
+        {["accent", "ink", "muted", "line", "paper"].map((token) => (
+          <div class="flex-1 text-center">
+            <div
+              class="mb-2 h-16 rounded-lg border border-[var(--line)]"
+              style={"background:var(--" + token + ")"}
+            ></div>
+            <code>{token}</code>
+          </div>
+        ))}
+      </div>
+    </Card>
+    <Card>
+      <h3>Icônes</h3>
+      <div class="row py-3">
+        {[Box, Compass, Layers, Orbit, Palette, Scan, Terminal].map((Icon) => (
+          <Icon />
+        ))}
+      </div>
+      <p>Lucide · SVG en ligne</p>
+    </Card>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+import { site } from "../config/site";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {site.name}</title>
+    <meta name="description" content={description} />
+    {Astro.site && (
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    )}
+    <link rel="icon" href="/mark.svg" />
+    <script is:inline>
+      let theme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      try {
+        theme = localStorage.getItem("theme") || theme;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
+  </head>
+  <body>
+    <a class="sr-only focus:not-sr-only" href="#main">
+      Aller au contenu
+    </a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
