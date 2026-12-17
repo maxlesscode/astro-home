@@ -1,123 +1,208 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Container from "../components/layout/Container.astro";
-import Foundations from "../components/sections/Foundations.astro";
-import Replay from "../components/animations/Replay.astro";
-import Card from "../components/ui/Card.astro";
 import Button from "../components/ui/Button.astro";
-import Badge from "../components/ui/Badge.astro";
-import Separator from "../components/ui/Separator.astro";
-import Dialog from "../components/ui/Dialog.astro";
-import Accordion from "../components/ui/Accordion.astro";
-import Input from "../components/ui/Input.astro";
-import Select from "../components/ui/Select.astro";
-import Textarea from "../components/ui/Textarea.astro";
-import Checkbox from "../components/ui/Checkbox.astro";
-import { ArrowRight } from "@lucide/astro";
+import { site } from "../config/site";
+const services = [
+  [
+    "01",
+    "Désencombrer",
+    "Faire le tri, à votre rythme, pour garder ce qui vous sert ou vous tient à cœur.",
+  ],
+  [
+    "02",
+    "Réorganiser",
+    "Repenser une entrée, un dressing ou une cuisine en partant de ce que vous faites vraiment chaque jour.",
+  ],
+  [
+    "03",
+    "Alléger le quotidien",
+    "Trouver des rangements et des habitudes assez simples pour que toute la maison puisse s’en servir.",
+  ],
+];
+const method = [
+  [
+    "On en parle",
+    "Vous me racontez ce qui vous pèse et ce que vous aimeriez retrouver dans cet espace.",
+  ],
+  [
+    "On choisit par où commencer",
+    "Une pièce, un placard ou un changement de vie : on définit ensemble un premier objectif.",
+  ],
+  [
+    "On transforme à votre rythme",
+    "On trie, on réorganise et on met en place des solutions que vous pourrez faire évoluer.",
+  ],
+];
 ---
 
-<BaseLayout title="Catalogue">
+<BaseLayout title="Organisation de la maison">
   <Container>
-    <div class="intro">
-      <code>ASTRO / UI</code>
-      <h1>Catalogue</h1>
-      <p>Styles et composants à tester en mode clair ou sombre.</p>
-    </div>
-    <Foundations />
-    <section id="composants">
-      <h2>
-        <span>02</span> Composants
-      </h2>
-      <div class="grid gap-4 md:grid-cols-2">
-        <Card>
-          <h3>Boutons et badges</h3>
-          <div class="row">
-            {(["primary", "outline", "quiet"] as const).map((variant, i) => (
-              <Button data-variant={variant} variant={variant}>
-                {["Principal", "Contour", "Discret"][i]}
-                {!i && <ArrowRight />}
-              </Button>
-            ))}
-          </div>
-          <div class="row mt-4">
-            <Button disabled>Inactif</Button>
-            <Badge>
-              <output id="variant">primary</output>
-            </Badge>
-          </div>
-        </Card>
-        <Card>
-          <h3>Interactions</h3>
-          <Dialog
-            trigger="Ouvrir la boîte de dialogue"
-            title="Boîte de dialogue"
-          >
-            Utilisez Échap ou le bouton pour revenir au catalogue.
-          </Dialog>
-          <Accordion
-            items={[
-              {
-                title: "Comment changer les couleurs ?",
-                text: "Modifiez les variables dans src/styles/global.css.",
-              },
-              {
-                title: "Où régler le titre du site ?",
-                text: "Dans src/config/site.ts.",
-              },
-            ]}
-          />
-        </Card>
+    <section class="hero" aria-labelledby="titre">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span></span> Organisation de la maison
+        </p>
+        <h1 id="titre">
+          Un intérieur qui vous laisse <em>respirer.</em>
+        </h1>
+        <p class="lede">
+          Vous aimeriez retrouver de la place sans passer vos week-ends à ranger
+          ? Je vous accompagne pour trier et organiser votre maison, sans
+          jugement et à votre rythme.
+        </p>
+        <a class="cta" href={site.bookingUrl || "#contact"}>
+          {site.bookingUrl ? "Prendre rendez-vous" : "Parlons de votre projet"}{" "}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="hero-note">Pas besoin de ranger avant de me contacter.</p>
+      </div>
+      <figure class="hero-figure">
+        <img
+          src="/interieur.svg"
+          alt=""
+          width="580"
+          height="610"
+          fetchpriority="high"
+        />
+        <figcaption>
+          <span>Un espace, à la fois.</span>
+          <span>01 / SIMPLIFIER</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="accompagnements" aria-labelledby="services">
+      <p class="eyebrow">01 / Les accompagnements</p>
+      <h2 id="services">Commencer par ce qui vous pèse.</h2>
+      <p class="section-intro">
+        Le but n’est pas d’avoir une maison parfaite, mais une maison où les
+        gestes du quotidien sont plus faciles.
+      </p>
+      <div class="services">
+        {services.map(([num, title, copy]) => (
+          <article class="service">
+            <p class="service-num">{num}</p>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))}
       </div>
     </section>
-    <section id="formulaire">
-      <h2>
-        <span>03</span> Formulaire et mouvement
-      </h2>
-      <div class="grid gap-4 md:grid-cols-2">
-        <Card>
-          <h3>Champs sans envoi</h3>
-          <fieldset class="grid gap-4">
-            <legend class="sr-only">Exemples de champs</legend>
-            <label for="email">
-              E-mail
-              <Input type="email" id="email" placeholder="nom@example.org" />
-            </label>
-            <label>
-              Format
-              <Select>
-                <option>SVG</option>
-                <option>PNG</option>
-              </Select>
-            </label>
-            <label>
-              Note
-              <Textarea rows="2" />
-            </label>
-            <label class="row">
-              <Checkbox /> Option de démonstration
-            </label>
-          </fieldset>
-        </Card>
-        <Card>
-          <h3>Animations</h3>
-          <p class="mb-4">Motion · rebond à la demande</p>
-          <Replay />
-          <Separator />
-          <p>CSS · apparition du titre et transitions des boutons</p>
-          <p class="mt-4">
-            Les animations sont désactivées si la réduction des mouvements est
-            activée.
-          </p>
-        </Card>
+
+    <section class="section method" id="methode" aria-labelledby="etapes">
+      <div>
+        <p class="eyebrow">02 / La méthode</p>
+        <h2 id="etapes">Un premier pas, puis le suivant.</h2>
       </div>
+      <ol>
+        {method.map(([title, copy], i) => (
+          <li>
+            <span aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="echange">
+      <div>
+        <p class="eyebrow">03 / Le premier échange</p>
+        <h2 id="echange">Quel espace aimeriez-vous retrouver ?</h2>
+        <p>
+          Un placard qui déborde, une pièce à repenser ou simplement envie d’y
+          voir plus clair ? Racontez-moi par où vous aimeriez commencer.
+        </p>
+        {site.bookingUrl && (
+          <a class="booking" href={site.bookingUrl}>
+            Choisir un créneau de rendez-vous ↗
+          </a>
+        )}
+      </div>
+      <form class="contact-form" method="post" action="/api/contact">
+        <div class="field">
+          <label for="name">Votre prénom ou nom</label>
+          <input
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="100"
+          />
+        </div>
+        <div class="field">
+          <label for="email">Votre adresse e-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="254"
+          />
+        </div>
+        <div class="field">
+          <label for="message">Votre projet</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            required
+            minlength="10"
+            maxlength="2500"
+            placeholder="Par exemple : mon entrée est toujours encombrée…"
+          ></textarea>
+        </div>
+        <div hidden>
+          <label for="website">Ne pas remplir</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="form-note">
+          Vos coordonnées servent à répondre à votre demande. Ne transmettez pas
+          d’informations sensibles.
+        </p>
+        <Button type="submit">
+          Envoyer ma demande <span aria-hidden="true">↗</span>
+        </Button>
+        <p id="contact-status" role="status" aria-atomic="true"></p>
+      </form>
     </section>
   </Container>
 </BaseLayout>
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-variant]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        document.querySelector("output")!.value = b.dataset.variant!;
-      }),
-  );
+  const form = document.querySelector<HTMLFormElement>(".contact-form");
+  const status = document.querySelector<HTMLElement>("#contact-status");
+  if (form && status) {
+    const button = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button) button.disabled = true;
+      status.textContent = "Envoi en cours…";
+      try {
+        const body = new URLSearchParams();
+        for (const [key, value] of new FormData(form)) {
+          if (typeof value === "string") body.append(key, value);
+        }
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+        });
+        const result = await response.json();
+        if (response.ok && result.ok) form.reset();
+        status.textContent = result.message;
+      } catch {
+        status.textContent =
+          "Le message n’a pas pu être envoyé. Votre texte est conservé dans le formulaire ; réessayez plus tard.";
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
 </script>

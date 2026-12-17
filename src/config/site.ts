@@ -1,11 +1,12 @@
 export const site = {
-  name: "Astro Starter",
+  name: "Place au calme",
   lang: "fr",
   description:
-    "Catalogue des composants Astro, des styles et des interactions du starter.",
+    "Tri, rangement et organisation à domicile, pour un intérieur plus simple à vivre.",
+  bookingUrl: "",
   links: [
-    ["Fondations", "#fondations"],
-    ["Composants", "#composants"],
-    ["Formulaire", "#formulaire"],
+    ["Accompagnements", "#accompagnements"],
+    ["La méthode", "#methode"],
+    ["Contact", "#contact"],
   ],
 };

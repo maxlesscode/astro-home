@@ -21,15 +21,6 @@ const { title, description = site.description } = Astro.props;
       <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     )}
     <link rel="icon" href="/mark.svg" />
-    <script is:inline>
-      let theme = matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      try {
-        theme = localStorage.getItem("theme") || theme;
-      } catch {}
-      document.documentElement.dataset.theme = theme;
-    </script>
   </head>
   <body>
     <a class="sr-only focus:not-sr-only" href="#main">
