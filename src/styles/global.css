@@ -9,6 +9,10 @@
   --plum-dark: #4b3048;
   --line: #dfcfd8;
   --display: Georgia, "Times New Roman", serif;
+  --header-scroll-offset: 6rem;
+}
+html {
+  scroll-padding-top: var(--header-scroll-offset);
 }
 body {
   background: var(--paper);
@@ -40,7 +44,49 @@ textarea:focus-visible {
   padding: 1.1rem 0;
 }
 .home-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 0.25rem 1.2rem rgb(75 48 72 / 0.05);
+}
+@supports (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .home-header {
+    background: rgb(255 250 245 / 0.85);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home-header {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --header-scroll-offset: 10rem;
+  }
+  .home-header .masthead {
+    gap: 0.55rem;
+    padding-block: 0.65rem;
+  }
+  .home-header .wordmark {
+    font-size: 1.15rem;
+    gap: 0.42rem;
+  }
+  .home-header nav {
+    gap: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+  }
+  .home-header .version-toggle {
+    padding: 0.38rem 0.6rem;
+    font-size: 0.74rem;
+  }
 }
 .home-header nav {
   display: flex;
